@@ -1,0 +1,106 @@
+/* 色彩：海報的夜藍、燈黃、紙色；刊物封面的綠、紅、墨 */
+@font-face{font-family:Nani;src:url(fonts/nani.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--night:#0c2350;--deep:#081a3d;--lamp:#ffc93c;--paper:#fbebc7;--page:#fdfbf2;--ink:#14182b;--green:#1f7a43;--red:#b3202e;
+--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC",sans-serif;--hand:Nani,"Noto Sans TC",sans-serif;
+--x:max(5vw,20px);--wide:max(var(--x),calc((100vw - 1180px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night) url(img/grain.jpg);color:var(--ink);font:17px/1.8 var(--sans);overflow-x:clip;line-break:strict}
+h1,h2,h3,p,figure,ol,dl,dd{margin:0;padding:0}ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h2{font:900 clamp(32px,4.4vw,50px)/1.25 var(--serif);text-wrap:balance}
+h3{font:900 23px/1.4 var(--serif)}
+.hand{font-family:var(--hand)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+/* 首屏：版畫接到同一塊夜色裡 */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;color:var(--paper);min-height:min(100svh,860px);overflow:hidden}
+.pitch{grid-area:1/1;padding:48px 0 48px var(--wide);z-index:1;width:min(43vw,calc(var(--wide) + 500px))}
+.art{grid-area:1/2;width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(90deg,#0000,#000 16%);mask:linear-gradient(90deg,#0000,#000 16%)}
+.en{font-size:21px;letter-spacing:.04em;color:#ffe08a}
+h1 img{width:100%;margin:6px 0 10px -4px}
+.sub{font-size:clamp(20px,2vw,27px);line-height:1.5}
+.when{display:flex;align-items:center;gap:20px;margin:26px 0 30px;font-weight:700;font-size:18px;line-height:1.6}
+.when b{font-size:58px;line-height:1;color:#ffe08a;font-weight:400}
+.btn{display:inline-block;background:var(--lamp);color:var(--ink);font:900 21px/1.3 var(--serif);text-decoration:none;padding:17px 30px;clip-path:polygon(0 6%,2% 0,38% 3%,71% 0,99% 4%,100% 48%,99% 95%,64% 100%,27% 97%,1% 100%)}
+.btn:hover{background:#ffe08a}.btn:focus-visible{outline:0;background:#fff}
+.note{margin-top:12px;font-size:16px}
+
+.who{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.line{color:inherit;font-weight:700;text-underline-offset:6px;padding:10px 0}.line:focus-visible{outline-color:var(--lamp)}
+.btn.wait{background:#d9d4c5;color:#4a4a4a}
+
+.run{margin:2px 0 10px}.run li{display:grid;grid-template-columns:4em 1fr;padding:3px 0}.run b{font-size:18px;line-height:inherit}.facts{padding-top:0}
+
+/* 停車地圖：道路取自 OpenStreetMap，畫成版畫色塊 */
+.map{display:block;width:100%;max-width:600px;height:auto;margin:14px 0 8px;border:7px solid var(--paper);outline:2px solid var(--night)}
+.map .s,.map .r{fill:none;stroke:#fffdf4;stroke-linejoin:round;stroke-linecap:round}.map .s{stroke-width:9}.map .r{stroke-width:24}
+.map text{font:900 33px var(--serif);fill:var(--ink)}.map .rd text{font:700 27px var(--sans);fill:#4b4a44;text-anchor:middle}.map .sc{fill:var(--paper);text-anchor:middle}
+.map .pin circle,.map .pin rect{stroke:var(--ink);stroke-width:4}.map .pin .p{font:900 32px var(--sans);text-anchor:middle}
+.lots{display:flex;flex-wrap:wrap;gap:0 24px}.lots a{color:var(--ink);font-weight:700;text-underline-offset:4px;padding:8px 0}.src,.src a{font-size:13px;color:#55534b}
+
+/* 斑馬線：從海報的夜晚走進刊物的紙面 */
+.zebra{height:clamp(64px,9vw,120px);background:repeating-linear-gradient(100deg,var(--page) 0 clamp(26px,4vw,56px),#0000 0 clamp(52px,8vw,112px));border-bottom:clamp(10px,1.4vw,18px) solid var(--page)}
+
+section{padding:clamp(56px,8vw,104px) var(--wide)}
+.paper{background:var(--page)}
+.letter{display:grid;grid-template-columns:5fr 6fr;gap:32px 56px;padding-bottom:0}
+.letter p+p{margin-top:1em}.letter .sign{font-size:23px;color:var(--night)}
+
+.prints{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;margin-top:32px}
+.prints img{width:100%;height:clamp(200px,22vw,290px);object-fit:cover;border:7px solid var(--paper);outline:2px solid var(--night);background:var(--night)}
+.prints h3{margin:20px 0 4px}
+
+/* 刊物：每本用自己封面的底色與路面記號 */
+.books{background:var(--lamp)}.books h2{word-break:keep-all}
+.lead{margin-top:8px;max-width:34em}
+#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:34px 0}
+#shelf li{aspect-ratio:182/250;padding:22px 20px 18px;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#fff;isolation:isolate}
+#shelf h3{font-size:clamp(24px,2.3vw,30px);line-height:1.25;text-wrap:balance}
+#shelf p{text-wrap:balance;margin-top:auto;font:700 17px/1.55 var(--sans)}
+#shelf small{font-size:13px;margin-top:8px}
+#shelf li::before{content:"";position:absolute;z-index:-1;inset:36% 0 34%}
+.b1{background:#3b4148}.b1::before{background:repeating-linear-gradient(90deg,#fff 0 22px,#0000 0 44px);transform:skewX(-18deg) scale(1.3,.62)}
+.b2{background:#1b2750}.b2::before{background:linear-gradient(#ffc93c,#ffc93c) 50% 36%/120% 5px no-repeat,linear-gradient(#ffc93c,#ffc93c) 50% 52%/120% 5px no-repeat;transform:rotate(-14deg)}
+#shelf .b3{background:var(--page);color:var(--ink)}.b3::before{background:linear-gradient(100deg,#3b4549 58%,#fff 58% 64%,#8b9396 64%)}
+#shelf .b4{background:#fff;color:var(--green)}.b4::before{background:linear-gradient(90deg,#1f7a43 0 18%,#3b4549 18% 48%,#fff 48% 50%,#3b4549 50% 80%,#ffc93c 80%)}
+.b5{background:var(--green)}.b5::before{background:radial-gradient(circle at 50% 0,#fff 17px,#0000 18px) 0 26px/72px 40px repeat-x,linear-gradient(90deg,#fff 50%,#0000 0) 1px 0/72px 27px repeat-x;background-position:0 26px,18px 0;top:42%}
+.b6{background:#26459a}.b6::before{background:linear-gradient(35deg,#0000 42%,#0c1f4a 42% 60%,#0000 60%),linear-gradient(-28deg,#0000 40%,#0c1f4a 40% 58%,#0000 58%)}
+#shelf .b7{background:var(--page);color:var(--red)}.b7::before{background:var(--red);clip-path:polygon(0 48%,40% 48%,46% 22%,55% 78%,61% 48%,100% 48%,100% 53%,63% 53%,55% 92%,46% 38%,42% 53%,0 53%)}
+.b8{background:#7c3527}.b8::before{background:linear-gradient(#0003 0 0),repeating-linear-gradient(0deg,#e2b9a0 0 3px,#0000 0 24px),repeating-linear-gradient(90deg,#e2b9a0 0 3px,#0000 0 54px);opacity:.55}
+.game a{font-weight:700;color:var(--ink);text-underline-offset:4px;display:inline-block;padding:8px 0}
+
+.facts{display:grid;grid-template-columns:4fr 8fr;gap:28px 48px}
+.facts dl>div{display:grid;grid-template-columns:6em 1fr;padding:18px 0;border-top:2px solid var(--ink)}
+.facts dl>div:last-child{border-bottom:2px solid var(--ink)}
+dt{font-weight:700;color:var(--red)}dd b{display:block;font-size:20px;line-height:1.6}
+
+.join{color:var(--paper);display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center}
+.ask ol{counter-reset:n;margin:28px 0 32px}
+.ask li{counter-increment:n;padding:12px 0 12px 54px;position:relative;font-size:18px}
+.ask li::before{content:counter(n);position:absolute;left:0;top:4px;font:36px/1.3 var(--hand);color:var(--lamp)}
+.card{rotate:2deg;max-width:430px;width:100%;margin:auto;color:var(--ink)}
+.invite{background:var(--night) url(img/night.jpg) 50% 100%/cover;padding:26px 28px 24px;border:10px solid var(--paper);color:var(--paper);aspect-ratio:1/1.08;display:flex;flex-direction:column;background-blend-mode:normal;box-shadow:inset 0 230px 50px -40px var(--deep),inset 0 -90px 60px -20px var(--deep)}
+.invite .hand{font-size:21px;line-height:1.5;margin-top:6px}
+.invite p:last-child{margin-top:auto;font-weight:700}.invite i{display:inline-block;width:6em;border-bottom:2px solid;margin:0 10px}
+.coupon{background:var(--lamp);display:flex;gap:20px;align-items:center;padding:18px 26px;border-top:3px dashed var(--night);line-height:1.6;font-size:15px;font-weight:500}
+.coupon b{font-size:36px;font-weight:400;white-space:nowrap}
+.cap{color:var(--paper);font-size:13px;margin-top:8px}
+
+footer{background:var(--paper);padding:30px var(--wide);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;font-size:15px}
+.logos{display:flex;flex-wrap:wrap;gap:22px;align-items:center}.logos img{height:40px;width:auto}
+
+@media(max-width:860px){
+  .hero{display:block;min-height:0}.art{height:auto;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+  .pitch{width:auto;padding:8px var(--x) 48px;margin-top:-22px;position:relative}
+  .letter,.facts,.join{grid-template-columns:minmax(0,1fr)}
+  .prints{grid-template-columns:repeat(2,minmax(0,1fr))}.prints figure:first-child{grid-column:1/-1}
+  #shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:520px){
+  .prints{grid-template-columns:minmax(0,1fr)}
+  #shelf li{padding:16px 14px 12px;aspect-ratio:182/300}#shelf li::before{inset:35% 0 43%}#shelf .b5::before{top:38%}#shelf small{line-height:1.5}#shelf h3{font-size:21px}#shelf p{font-size:15px}
+  .btn{display:block;text-align:center;font-size:19px;padding-inline:14px}.who .btn{width:100%}.when{gap:14px;font-size:16px}.when b{font-size:46px}
+  .facts dl>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
