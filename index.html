@@ -13,16 +13,41 @@
 <body>
 
 <header class="hero">
-  <img class="art" src="img/night.jpg" width="992" height="960" alt="版畫：夜空下亮著燈的校舍，一位同學站在圍坐的人群中間說故事，左邊有 DJ，右邊停著三台餐車">
-  <div class="pitch">
-    <p class="hand en">Hemei Starry Night Party</p>
-    <h1><img src="img/title.png" width="1500" height="259" alt="和美星空派對"></h1>
-    <p class="hand sub">聽音樂、看表演、聊聊大家每天走的路</p>
-    <p class="when"><b class="hand">01/08</b><span>星期五　18:00–20:00<br>五號門西側廣場</span></p>
-    <p class="who"><a class="btn" href="#info">看時間、停車和節目</a></p>
-    <p class="note">自由入場，家長、鄰居和有興趣的人都歡迎。</p>
+  <div class="stage">
+    <img class="art" src="img/scene.webp" srcset="img/scene-m.webp 1200w, img/scene.webp 2400w" sizes="max(100vw, 92vh)" width="2400" height="2821" fetchpriority="high" alt="版畫：夜空下亮著燈的校舍，一位同學站在圍坐的人群中間說故事，左邊有 DJ，右邊停著三台餐車">
+    <div class="pitch">
+      <p class="hand en">Hemei Starry Night Party</p>
+      <h1><img src="img/title.png" width="1500" height="259" alt="和美星空派對"></h1>
+      <p class="hand sub">聽音樂、看表演、<wbr>聊聊大家每天走的路</p>
+      <p class="when"><b class="hand">01/08</b><span>星期五　18:00–20:00<br>五號門西側廣場</span></p>
+      <div class="more"><a class="btn" href="#info">看時間、停車和節目</a><p class="note">自由入場，家長、鄰居和有興趣的人都歡迎。</p></div>
+    </div>
+    <i class="cue" aria-hidden="true"></i>
   </div>
 </header>
+<script>
+{
+  // 捲動時把進度 0→1 寫進 --p，標題移動、背景變淡都由 style.css 依 --p 計算。
+  // 系統設定「減少動態效果」或沒有 JS 時，停在 --p:1 的靜態版面。
+  const hero = document.querySelector(".hero");
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  let queued = false;
+  const draw = () => {
+    queued = false;
+    const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight - innerHeight || 1)));
+    hero.style.setProperty("--p", p.toFixed(4));
+  };
+  const ask = () => { if (!queued && !calm.matches) { queued = true; requestAnimationFrame(draw); } };
+  const setup = () => {
+    hero.classList.toggle("live", !calm.matches);
+    if (calm.matches) hero.style.removeProperty("--p"); else draw();
+  };
+  setup();
+  calm.addEventListener("change", setup);
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+}
+</script>
 
 <div class="zebra" aria-hidden="true"></div>
 
@@ -88,7 +113,15 @@
     <li class="b7"><h3>和美交通的動脈</h3><p>走路的人，哪裡還過不去？</p><small>彰美路五段　第 7 組</small></li>
     <li class="b8"><h3>市井小民的道路難題</h3><p>如果這條巷子可以變寬，該寬給誰？</p><small>和潭路　第 8 組</small></li>
   </ol>
-  <p class="game">等不及的話，先玩同學的街道遊戲：<a href="https://hemei-street-game.pages.dev/">換個身體走和美</a></p>
+</section>
+
+<section class="play">
+  <div class="console">
+    <p class="bar">等不及的話，先玩同學的街道遊戲</p>
+    <h2>換個身體<wbr>走和美</h2>
+    <p>你會抽到一個身體。帶著它走過和美的幾條路，聽聽住在這裡的人怎麼說，看看這條路留了多少空間給你。</p>
+    <a class="go" href="https://hemei-street-game.pages.dev/">開始玩</a>
+  </div>
 </section>
 
 </main>
@@ -112,8 +145,12 @@
 </section>
 
 <footer>
-  <p><b>主辦</b>　和美高中 502 社會探究與實作<br><b>合作</b>　DUT・Youth4Mobility・OURLAB</p>
-  <div class="logos"><img src="img/ourlab.png" alt="OURLAB"><img src="img/dut.svg" alt="Driving Urban Transitions"><img src="img/y4m.png" alt="Youth4Mobility"><img src="img/eu.png" alt="Co-funded by the European Union"></div>
+  <dl>
+    <div><dt>主辦</dt><dd>和美高中 502 社會探究與實作</dd></div>
+    <div><dt>合作</dt><dd>DUT・Youth4Mobility・OURLAB<span class="logos"><img src="img/ourlab.png" alt="OURLAB"><img src="img/dut.svg" alt="Driving Urban Transitions"><img src="img/y4m.png" alt="Youth4Mobility"><img src="img/eu.png" alt="Co-funded by the European Union"></span></dd></div>
+    <div><dt>支持</dt><dd>沃旭能源・國家科學及技術委員會<span class="logos"><img class="orsted" src="img/orsted.svg" alt="Ørsted 沃旭能源"><img src="img/nstc.svg" alt="國家科學及技術委員會"></span></dd></div>
+    <div><dt>受邀分享</dt><dd>內政部國土管理署</dd></div>
+  </dl>
 </footer>
 
 <script>
