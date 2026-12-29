@@ -103,7 +103,7 @@ dt{font-weight:700;color:var(--red)}dd b{display:block;font-size:20px;line-heigh
 
 footer{background:var(--paper);padding:36px var(--wide);font-size:16px}
 footer dl>div{display:grid;grid-template-columns:6em 1fr;padding:12px 0}
-.logos{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;margin-top:10px}.logos img{height:44px;width:auto}.logos .orsted{height:36px}
+.logos{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;margin-top:10px}.logos img{height:44px;width:auto}.logos .orsted{height:36px}.logos .nlma{height:56px}
 
 @media(max-width:860px){
   .letter,.facts,.join{grid-template-columns:minmax(0,1fr)}
