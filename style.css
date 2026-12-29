@@ -101,9 +101,13 @@ dt{font-weight:700;color:var(--red)}dd b{display:block;font-size:20px;line-heigh
 .coupon b{font-size:36px;font-weight:400;white-space:nowrap}
 .cap{color:var(--paper);font-size:13px;margin-top:8px}
 
-footer{background:var(--paper);padding:36px var(--wide);font-size:16px}
-footer dl>div{display:grid;grid-template-columns:6em 1fr;padding:12px 0}
-.logos{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;margin-top:10px}.logos img{height:44px;width:auto}.logos .orsted{height:36px}.logos .nlma{height:56px}
+/* 頁尾：logo 已寫出名稱的不再加文字，只有認不出名稱的（Y4M、沃旭）在旁邊補小字 */
+footer{background:var(--paper);padding:28px var(--wide);font-size:16px}
+footer dl>div{display:grid;grid-template-columns:7em 1fr;align-items:center;min-height:84px;padding:18px 0}
+footer dl>div+div{border-top:1px solid #14182b40}
+.logos{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.logos img{height:44px;width:auto}
+.logos span{display:flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap}
+.logos .eu{height:42px}.logos .orsted{height:36px}.logos .nlma{height:34px;width:219px;object-fit:cover}
 
 @media(max-width:860px){
   .letter,.facts,.join{grid-template-columns:minmax(0,1fr)}
@@ -114,7 +118,7 @@ footer dl>div{display:grid;grid-template-columns:6em 1fr;padding:12px 0}
   .prints{grid-template-columns:minmax(0,1fr)}
   #shelf li{padding:16px 14px 12px;aspect-ratio:182/300}#shelf li::before{inset:35% 0 43%}#shelf .b5::before{top:38%}#shelf small{line-height:1.5}#shelf h3{font-size:21px}#shelf p{font-size:15px}
   .btn{display:block;text-align:center;font-size:19px;padding-inline:14px}.hero{--grow:.03}.when{gap:14px}
-  .facts dl>div,footer dl>div{grid-template-columns:minmax(0,1fr)}
+  .facts dl>div,footer dl>div{grid-template-columns:minmax(0,1fr)}footer dl>div{gap:12px}.logos{gap:18px 28px}
   .console{padding:0 20px 28px;box-shadow:8px 8px 0 #17131f}.console .bar{margin:0 -20px 20px;padding:10px 20px}.go{display:block;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
