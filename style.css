@@ -101,13 +101,13 @@ dt{font-weight:700;color:var(--red)}dd b{display:block;font-size:20px;line-heigh
 .coupon b{font-size:36px;font-weight:400;white-space:nowrap}
 .cap{color:var(--paper);font-size:13px;margin-top:8px}
 
-/* 頁尾：logo 已寫出名稱的不再加文字，只有認不出名稱的（Y4M、沃旭）在旁邊補小字 */
+/* 頁尾：logo 已寫出名稱的不再加文字，只有認不出名稱的（Y4M）在旁邊補小字 */
 footer{background:var(--paper);padding:28px var(--wide);font-size:16px}
 footer dl>div{display:grid;grid-template-columns:7em 1fr;align-items:center;min-height:84px;padding:18px 0}
 footer dl>div+div{border-top:1px solid #14182b40}
 .logos{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.logos img{height:44px;width:auto}
 .logos span{display:flex;align-items:center;gap:12px;font-weight:700;white-space:nowrap}
-.logos .eu{height:42px}.logos .orsted{height:36px}.logos .nlma{height:34px;width:219px;object-fit:cover}
+.logos .eu{height:42px}.logos .orsted{height:60px}.logos .nlma{height:34px;width:219px;object-fit:cover}
 
 @media(max-width:860px){
   .letter,.facts,.join{grid-template-columns:minmax(0,1fr)}
